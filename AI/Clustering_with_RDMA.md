@@ -43,6 +43,8 @@ With these kernel modules, you can achieve latency as low as 6.3µs. Use a recen
 You can also use [StrixFold](https://github.com/Shoestring-dev/StrixFold) to run DeepSeek V4.1 Flash at 2.9bpw using the standard thunderbolt-net kernel modules 
 with good results after tweaking.
 
+Once you have RDMA working you can use things like the [gufo RDMA fork](https://github.com/neuhaus/gufo) or [ds4-vllm](https://github.com/AlexKGwyn/ds4-vllm) for inference.
+
 #### Three Strix Halos via USB4
 
 In theory you can network three Strix Halo using the two USB4 ports.
