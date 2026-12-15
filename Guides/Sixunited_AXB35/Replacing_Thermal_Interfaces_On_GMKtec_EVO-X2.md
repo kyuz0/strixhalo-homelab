@@ -64,6 +64,14 @@
 ### Testing
 After reassembly, boot the device and monitor temperatures to ensure proper cooling performance. Note that in case of PTM7950 the temperature could improve over the course of several days and multiple burn-ins on max temp are recommended.
 
+#### Field report: professional thermal-interface replacement (December 2026)
+
+On one EVO-X2 (Ryzen AI Max+ 395, 128 GB, Ubuntu), a professional repair by Delta 5 (Pretoria, South Africa) replaced the APU interface with Thermal Grizzly PhaseSheet PTM (50 × 40 mm) and the memory pads with Arctic TP-3 (0.5 mm). Reported total repair cost was approximately US$65, excluding transport.
+
+With BIOS 1.05 unchanged and Performance mode used before and after, the same ~20-second single-logical-CPU workload reached 59.4°C instead of 82.0°C (APU Tctl), retaining 99.56% of measured throughput. A short 8B vision inference observation reached 51.1°C instead of 88.5°C at similar mean driver PPT (~76 W). The inference runs differed in initial fan speeds, prompt length and other conditions; ambient temperature was not recorded. Tctl is an APU reading, not a separate GPU or memory temperature. These short observations do not establish sustained stability, a batch-wide defect, or the individual effects of the two materials.
+
+[Full Eva Symbiosis case study, methodology, sanitized traces and reproducible calculations](https://github.com/abewickham/eva-symbiosis/blob/45cc9b753c8bada5a0ff32796816823ad8b340a8/research/case-studies/2026-12-15-evo-x2-thermal-repair/README.md).
+
 ### Relevant Pages
  - [GMKtec_EVO-X2](../../Hardware/PCs/GMKtec_EVO-X2.md)
  - [Sixunited_AXB35](../../Hardware/Boards/Sixunited_AXB35.md)
