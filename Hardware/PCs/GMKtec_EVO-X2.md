@@ -24,6 +24,8 @@ You can also download AMD drivers directly from AMD, there is no vendor lock.
 ### Firmware
 See [Sixunited AXB35 Firmware](../Boards/Sixunited_AXB35/Firmware.md) page.
 
+On Linux, see [Set the UMA carveout to 512 MB](../../Guides/uma_carveout.md).
+
 ### Hardware
  - Board: [Sixunited AXB35-02](../Boards/Sixunited_AXB35.md)
  - Backside fan: 120x25 mm
