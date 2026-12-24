@@ -66,10 +66,18 @@ The latest BIOS is available [on the product page in the Downloads section](http
 <details>
 <summary>GMKtec EVO-X2</summary>
 
-BIOS and EC firmware are no longer available [on the GMKtec website](https://www.gmktec.com/pages/drivers-and-software), but you can download previously saved copies here.
+GMKtec published the November 2026 BIOS in its [Academy thread](https://academy.gmktec.com/t/evo-x2-bios-1-13-exploring-gpu-npu-stability-on-linux-with-ryzen-ai-max-395/106). The August factory build has the same version number. Check the build date.
+
+> [!WARNING]
+> **EVO-X2 BIOS 1.13 (November 2)** — Users reported a failed verification (Error 18) and a machine that would no longer boot after an update from 1.07. Confirm compatibility and the update procedure with GMKtec before flashing. If verification fails, stop and contact GMKtec.
+
+[Community report by @coolduderules](https://github.com/kyuz0/strixhalo-homelab/pull/16) · The mirror matches GMKtec’s original ZIP byte for byte. This check covers the archive contents only. It does not establish that flashing is safe for your machine.
+
+Archive SHA-256: `7735e9fd8312159c8cde28b3a53ea96a829d3ca5784c474424a422d3a5b8e06e`
 
 | Version  | Official Changelog | Notes    | Download |
 | -------- | ------------------ | -------- | -------- |
+| **1.13 20261102** | N/A | UEFI Shell package for the EVO-X2. Reported AGESA `StrixHaloPI-FP11 1.0.0.2e` and PMFW `10.100.16.0`. Some users reported improved stability under combined GPU and NPU loads, while others still saw MC28 errors. See the warning above. | [Manufacturer source](https://academy.gmktec.com/uploads/short-url/qr6IhFccJ3Ckbb41L2sVHAA2ZTz.zip) · [Verified mirror](./Firmware/AXB35-02_GMK_SW1.13_20261102.zip) |
 | **1.13 20260812** | N/A | Factory BIOS on a unit received in October 2026, not published by GMK. The firmware brands the unit **EVO-X2S** (`dmidecode` still says GMKtec); shipped with EC 1.10. Compared against 1.12 it is a rebuild, not a feature release:<br>1. Same AGESA (`StrixHaloPI-FP11 1.0.0.2`), microcode, PSP/SMU firmware and setup menus.<br>2. All 352 modules present; only small board-init changes (`SbRun`, `AmdCpm*`, `MemDetect`).<br>3. EC register map in the DSDT (`ERAX`) is unchanged: power mode `0x31`, fan duty `0x33/0x34`, tachometers `0x35-0x38`, CPU temp `0x70`, power-limit bits `DP55/DP85/D120`, so [ec-su_axb35-linux](https://github.com/cmetz/ec-su_axb35-linux) works as on 1.12.<br>4. Units with 1.13 should not flash 1.12, which is older. | Not available |
 | **1.12 20251209** | 1. Update the fan adjustment mode, changing from fan percentage to fan duty cycle adjustment<br>2. Optimize the phenomenon where the "O" key cannot be inputted under BIOS | Community found changes:<br>1. Custom curves are indeed there, but pretty limited.<br>2. <span style="color:red">The `O` problem was not fixed.</span><br>3. Minimum VRAM allocation is now 2GB.<br>4. Secure Boot gets disabled after flashing. | [AXB35-02_GMK_SW1.12_20251209.zip](./Firmware/AXB35-02_GMK_SW1.12_20251209.zip) |
 | **1.11 20251017** | N/A | Suddenly appeared on the GMK's Google Drive. Community found changes:<br>1. <span style="color:red">It's no longer possible to use the `O` key in the BIOS and on the boot level</span> (workaround: toggle Num Lock).<br>2. Minimum VRAM allocation is now 1GB, not 512MB. | [AXB35-02_GMK_SW1.11_20251017.zip](./Firmware/AXB35-02_GMK_SW1.11_20251017.zip) |
