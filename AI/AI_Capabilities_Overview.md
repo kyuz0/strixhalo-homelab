@@ -28,8 +28,8 @@ For more information on how RDNA3 does its tensor math, see this article on  [WM
 | INT4       | 1024 ops/cycle     | 4096/8192 ops/cycle    |
 
 In practice, as of 2025-08, Strix Halo's tested performance is substantially lower what should be theoretically achievable. You can track performance progress via these issues:
-- https://github.com/ROCm/ROCm/issues/4748
-- https://github.com/ROCm/ROCm/issues/4499
+- https://github.com/ROCm/TheRock/issues/9130
+- https://github.com/ROCm/TheRock/issues/9124
 
 ### Comparison to other available options
 There are not that many options for those looking for 96GB+ of VRAM, annd among its competition, Strix Halo is well priced:

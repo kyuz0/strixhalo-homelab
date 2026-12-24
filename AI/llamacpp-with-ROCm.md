@@ -10,7 +10,7 @@ As of August 2025, the generally fastest/most stable llama.cpp ROCm combination:
 - run llama.cpp with env to use hipBLASlt: `ROCBLAS_USE_HIPBLASLT=1`
 
 There are still some GPU hangs, see: 
-- https://github.com/ROCm/ROCm/issues/5151
+- https://github.com/ROCm/TheRock/issues/9144
 
 If you are looking for pre-built llama.cpp ROCm binaries, first check out:
 - Lemonade's [llamacpp-rocm](https://github.com/lemonade-sdk/llamacpp-rocm) - automated [builds](https://github.com/lemonade-sdk/llamacpp-rocm/releases) against the latest ROCm pre-release for gfx1151,gfx120X,gfx110X ([rocWMMA in progress](https://github.com/lemonade-sdk/llamacpp-rocm/issues/7))

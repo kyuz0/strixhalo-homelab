@@ -509,35 +509,6 @@ function makeMd(ctx) {
 // page tree
 // ---------------------------------------------------------------------------
 
-/** Build the nested page tree from page keys (dirs with pages only). */
-function buildTree() {
-  const root = { name: "", children: [] };
-  for (const key of pageKeys) {
-    const parts = key.split("/");
-    let node = root;
-    for (let i = 0; i < parts.length; i++) {
-      const part = parts[i];
-      const isFile = i === parts.length - 1;
-      let child = node.children.find((c) => c.name === part && c.isFile === isFile);
-      if (!child) {
-        child = { name: part, isFile, key: isFile ? parts.slice(0, i + 1).join("/") : null, children: isFile ? null : [] };
-        node.children.push(child);
-      }
-      node = child;
-    }
-  }
-  const sort = (node) => {
-    if (!node.children) return;
-    node.children.sort((a, b) => {
-      if (a.isFile !== b.isFile) return a.isFile ? 1 : -1; // dirs first
-      return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-    });
-    node.children.forEach(sort);
-  };
-  sort(root);
-  return root;
-}
-
 function prettyName(name) {
   return name.replace(/_/g, " ");
 }
@@ -552,74 +523,26 @@ function escapeHtml(s) {
     .replace(/"/g, AMP + "quot;");
 }
 
-/**
- * Render the page tree as Web Awesome <wa-tree> markup.
- *
- * Web Awesome's `wa-tree` requires a single `<wa-tree>` root element - it
- * owns the parent context, keyboard/mouse expand handling, and the slot
- * wiring that turns a nested `wa-tree-item` into an expandable branch. The
- * branches are `<wa-tree-item>` elements; nested `wa-tree-item` children are
- * declared with `slot="children"` (assigned to the parent's `children` slot,
- * so `isLeaf` is false and the expand button renders) and `role="treeitem"`
- * (an AOM requirement the component relies on to find nested items).
- *
- * Every row (leaf page, directory header, Home) carries `data-path` = its
- * repo-rooted key so site.js can search full paths including directories.
- */
+// One entry per destination, including directories with their own Markdown page.
+// Keep branch links independent from their disclosure controls.
 function renderTree(activeKey) {
-  const tree = buildTree();
-  const lines = [];
-  const walk = (node, depth, isNested, pathParts) => {
-    const nested = isNested ? ' slot="children" role="treeitem"' : "";
-    for (const child of node.children) {
-      // The README page is rendered as the Home entry (rendered separately
-      // below); do not emit a second "README" row for the same page.
-      if (child.isFile && child.key === HOME_PAGE) continue;
-      const childPath = [...pathParts, child.name].join("/");
-      if (child.isFile) {
-        const key = child.key; // full key
-        const href = relPageHref(activeKey, key);
-        const active = key === activeKey;
-        const attrs = (active ? " selected" : "") + nested;
-        lines.push(
-          `  <wa-tree-item${attrs}>` +
-          `<a href="${href}" data-path="${escapeHtml(key)}"` +
-          (active ? ' aria-current="page"' : "") +
-          `>${escapeHtml(prettyName(path.posix.basename(child.name)))}</a>` +
-          `</wa-tree-item>`
-        );
-      } else {
-        const branchActive = activeKey === childPath || activeKey.startsWith(childPath + "/");
-        // Headers link to the directory's page (its own .md, or the generated index)
-        const dirKey = childPath;
-        const href = allKeys.has(dirKey)
-          ? relPageHref(activeKey, dirKey)
-          : relDirHref(activeKey, dirKey);
-        lines.push(
-          `  <wa-tree-item${branchActive ? " expanded" : ""}${nested}>` +
-          `<a class="tree-section-header" href="${href}" data-path="${escapeHtml(dirKey)}"` +
-          (branchActive ? ' aria-current="page"' : "") +
-          `>${escapeHtml(prettyName(path.posix.basename(child.name)))}</a>`
-        );
-        walk(child, depth + 1, true, childPath.split("/"));
-        lines.push(`  </wa-tree-item>`);
-      }
-    }
+  const branch = (parent) => {
+    const children = buildKeys.filter((key) => path.posix.dirname(key) === parent);
+    const order = [HOME_PAGE, "Guides", "AI", "Hardware"];
+    const rank = (key) => order.includes(key) ? order.indexOf(key) : order.length;
+    children.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, "en", { sensitivity: "base" }));
+    return children.map((key) => {
+      const current = key === activeKey ? ' aria-current="page"' : "";
+      const label = key === HOME_PAGE ? "Home" : escapeHtml(prettyName(path.posix.basename(key)));
+      const link = `<a href="${escapeHtml(relPageHref(activeKey, key))}" data-path="${escapeHtml(key)}"${current}>${label}</a>`;
+      if (!dirIndexes.has(key)) return `<li>${link}</li>`;
+      const expanded = activeKey === key || activeKey.startsWith(key + "/") || parent === "." || parent === "Hardware";
+      return `<li><div class="branch">${link}
+        <button type="button" aria-label="Toggle ${label}" aria-expanded="${expanded}"></button>
+        </div><ul>${branch(key)}</ul></li>`;
+    }).join("\n");
   };
-  const items = [];
-  // Home first, then the rest of the tree.
-  if (pageKeys.includes(HOME_PAGE)) {
-    const active = activeKey === HOME_PAGE;
-    items.push(
-      `  <wa-tree-item${active ? " selected" : ""}>` +
-      `<a href="${relPageHref(activeKey, HOME_PAGE)}" data-path="${HOME_PAGE}"` +
-      (active ? ' aria-current="page"' : "") + `>Home</a>` +
-      `</wa-tree-item>`
-    );
-  }
-  walk(tree, 0, false, []);
-  items.push(...lines);
-  return `<wa-tree>${items.join("\n")}</wa-tree>`;
+  return `<ul>${branch(".")}</ul>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -727,7 +650,9 @@ async function buildPage(key) {
     hasToc: toc.length > 0,
     toc: tocHtml,
     tree: renderTree(key),
-    homeHref: relPageHref(key, HOME_PAGE),
+    home: key === HOME_PAGE,
+    href: (target) => relPageHref(key, target),
+    assets: path.posix.relative(path.posix.dirname(pageFile(key)), "assets"),
     rawUrl,
     fileName: key + MD,
     rawPageHref: key + MD,
@@ -747,6 +672,7 @@ async function buildPage(key) {
 async function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
+  fs.cpSync(path.join(SELF, "src/assets"), path.join(DIST, "assets"), { recursive: true });
   const n = (await Promise.all(buildKeys.map(buildPage))).length;
   console.log(`Built ${n} pages into ${path.relative(SELF, DIST)}`);
   return n;

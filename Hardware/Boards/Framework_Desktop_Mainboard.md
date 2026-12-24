@@ -72,7 +72,6 @@ Here are some outputs created on a 128GB Framework Desktop with Linux kernel 6.1
 <summary>lshw -sanitize</summary>
 
 ```
-/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M
 computer
     description: Mini PC
     product: Desktop (AMD Ryzen AI Max 300 Series) (FRAMDACP06)
