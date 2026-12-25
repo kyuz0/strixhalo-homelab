@@ -20,18 +20,18 @@ A ~1 liter mini PC from FEVM with the Ryzen AI Max+ 395 and 64GB or 128GB RAM.
 
 ### Firmware
 
-**Manufacturer source** — Visit [FEVM](https://fevmpc.com) → Support → Driver Download. Ask FEVM to confirm the correct BIOS, EC and update order for your board before flashing.
+[@maxm86545](https://github.com/maxm86545) contributed the four firmware archives below in [PR #17](https://github.com/kyuz0/strixhalo-homelab/pull/17) and shared the [original download links and SHA-256 checksums](https://github.com/kyuz0/strixhalo-homelab/pull/17#issuecomment-8032209217).
 
-> [!WARNING]
-> **Unverified community downloads** — [@maxm86545](https://github.com/maxm86545) contributed all four ZIP files below via [PR #17](https://github.com/kyuz0/strixhalo-homelab/pull/17). The repository maintainer has not independently verified their authenticity or integrity against FEVM’s originals. Modified or incompatible firmware can compromise your system or leave it unable to boot. Use at your own risk.
+> [!IMPORTANT]
+> Check that the BIOS and EC match your board before flashing. The bundled BIOS scripts skip the ROM ID check. FEVM’s 1.11K tutorial shows the EC update first. Once it finishes, shut down, disconnect and reconnect power, then update the BIOS. Never interrupt power during either update.
 
-| BIOS | BIOS download (unverified) | EC download (unverified) |
+| BIOS | BIOS mirror | EC mirror |
 | --- | --- | --- |
 | 1.11K (2026-12-11) | [BIOS 1.11K](./FEVM_FAEX1/Firmware/FAEX1_395_64G_128G_1.11K.zip) | [EC 1.31](./FEVM_FAEX1/Firmware/FAEX1_FAEX2_EC1.31.zip) |
 | 1.11 (2026-11-23) | [BIOS 1.11](./FEVM_FAEX1/Firmware/FEVM_AI_395_S102_V1.11_M0C0xFF_8000_1_02_EC_V0.1.31_20261123-Afu.zip) | [EC 1.31](./FEVM_FAEX1/Firmware/FAEX1_FAEX2_EC1.31.zip) |
 | 1.06 (2026-07-20) | [BIOS 1.06 with EC 1.29](./FEVM_FAEX1/Firmware/FAEX1_1.06BIOS_1.29EC.zip) | Included in BIOS archive |
 
-The contributor reports that BIOS 1.11 and 1.11K require EC 1.31 and recommends updating the EC first, then shutting down and disconnecting power for about 10 seconds before updating the BIOS.
+The BIOS 1.11K and EC 1.31 archives match the files in the [FEVM 1.11K package](https://fevmpc.com/#/package-list) byte for byte. The 1.06 bundle matches the linked Google Drive copy. The original 1.11 download was unavailable for comparison.
 
 Older versions (1.02C and 1.03) are mirrored on [archive.org](https://archive.org/details/fevm-faex1-firmware-drivers).
 
